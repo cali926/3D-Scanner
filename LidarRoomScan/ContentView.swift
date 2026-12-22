@@ -6,6 +6,7 @@ struct ContentView: View {
     @State private var showSummary = false
     @State private var shareItems: [Any] = []
     @State private var showShare = false
+    @State private var showExportPicker = false
     @State private var exportError: String?
     @State private var usdOption: ExportOption = .parametric
     /// Systematic scale correction from a tape/laser-measured reference wall.
@@ -42,6 +43,9 @@ struct ContentView: View {
             .navigationTitle("LiDAR Room Scan")
             .sheet(isPresented: $showSummary) { summarySheet }
             .sheet(isPresented: $showShare) { ShareSheet(items: shareItems) }
+            .sheet(isPresented: $showExportPicker) {
+                if let room = manager.room { formatPicker(room: room) }
+            }
             .alert("Export failed", isPresented: Binding(
                 get: { exportError != nil },
                 set: { if !$0 { exportError = nil } })) {
@@ -67,7 +71,7 @@ struct ContentView: View {
             Image(systemName: "viewfinder.rectangular")
                 .font(.system(size: 64))
                 .foregroundStyle(.tint)
-            Text("Scan a room with LiDAR.\nGet a 3D model (USDZ), a dimensioned\nfloorplan (SVG), and measurements (JSON).")
+            Text("Scan a room with LiDAR.\nExport CAD (DXF/IFC), 3D (USDZ/OBJ/STL/DAE/GLB),\nand dimensioned floorplan docs (PDF/PNG/CSV).")
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
             if case .failed(let message) = manager.state {
@@ -193,11 +197,9 @@ struct ContentView: View {
                         Picker("USDZ type", selection: $usdOption) {
                             ForEach(ExportOption.allCases) { Text($0.rawValue).tag($0) }
                         }
-                        Button {
-                            exportAll(room: room)
-                        } label: {
-                            Label("Export USDZ + DXF + Floorplan + JSON",
-                                  systemImage: "square.and.arrow.up")
+                        Button { showExportPicker = true } label: {
+                            Label("Export", systemImage: "square.and.arrow.up")
+                                .font(.headline)
                         }
                     }
                 }
@@ -223,10 +225,68 @@ struct ContentView: View {
         }
     }
 
-    /// Writes Room.usdz + floorplan.dxf/.svg + dimensions.json into
-    /// Documents/Scans/<timestamp>/ and opens the share sheet.
-    private func exportAll(room: CapturedRoom) {
+    // MARK: - Format picker (one Export button -> picker -> share sheet)
+
+    struct ExportFormat: Identifiable {
+        let id: String
+        let title: String
+        let note: String
+    }
+
+    static let exportFormats: [ExportFormat] = [
+        .init(id: "dwg", title: "DWG", note: "AutoCAD drawing, generated in-app"),
+        .init(id: "dxf", title: "DXF", note: "CAD plan, inches, layered"),
+        .init(id: "ifc", title: "IFC", note: "BIM model (IFC4)"),
+        .init(id: "step", title: "STEP", note: "AP214 solids, inches"),
+        .init(id: "fbx", title: "FBX", note: "FBX 7.4, inches"),
+        .init(id: "obj", title: "OBJ", note: "OBJ + MTL, inches"),
+        .init(id: "stl", title: "STL", note: "Mesh, inches"),
+        .init(id: "ply", title: "PLY", note: "Mesh + colors, inches"),
+        .init(id: "dae", title: "DAE", note: "COLLADA, meters"),
+        .init(id: "glb", title: "GLB", note: "Binary glTF, meters"),
+        .init(id: "usdz", title: "USDZ", note: "Apple AR model"),
+        .init(id: "pdf", title: "PDF", note: "Dimensioned floorplan"),
+        .init(id: "png", title: "PNG", note: "Dimensioned floorplan image"),
+        .init(id: "svg", title: "SVG", note: "Dimensioned floorplan vector"),
+        .init(id: "csv", title: "CSV", note: "Dimensions table, ft-in"),
+        .init(id: "json", title: "JSON", note: "Dimensions + orientation"),
+        .init(id: "revit", title: "Revit (via IFC)", note: "Link IFC in Revit, Save As .rvt"),
+        .init(id: "sketchup", title: "SketchUp (via DAE)", note: "Import DAE in SketchUp"),
+        .init(id: "enscape", title: "Enscape (via host)", note: "Import DAE/IFC into SketchUp/Revit, run Enscape there"),
+        .init(id: "all", title: "Export All (ZIP)", note: "Every format in one zip"),
+    ]
+
+    @ViewBuilder
+    private func formatPicker(room: CapturedRoom) -> some View {
+        NavigationStack {
+            List(Self.exportFormats) { format in
+                Button {
+                    showExportPicker = false
+                    export(room: room, formatID: format.id)
+                } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(format.title).foregroundStyle(.primary)
+                        Text(format.note).font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .navigationTitle("Export Format")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { showExportPicker = false }
+                }
+            }
+        }
+    }
+
+    /// Generates one format (or all, zipped) in-app, writes to
+    /// Documents/Scans/<timestamp>/, opens the iOS share sheet.
+    private func export(room: CapturedRoom, formatID: String) {
         do {
+            let scale = Float(calibrationFactor)
+            let files = try generateFiles(room: room, formatID: formatID,
+                                          scale: scale)
             let stamp = ISO8601DateFormatter().string(from: Date())
                 .replacingOccurrences(of: ":", with: "-")
             let docs = FileManager.default.urls(for: .documentDirectory,
@@ -235,27 +295,84 @@ struct ContentView: View {
                                                      isDirectory: true)
             try FileManager.default.createDirectory(at: folder,
                                                     withIntermediateDirectories: true)
-            let usdz = folder.appendingPathComponent("Room.usdz")
-            try room.export(to: usdz, exportOptions: usdOption.roomPlanOption)
-
-            let scale = Float(calibrationFactor)
-            let svg = folder.appendingPathComponent("floorplan.svg")
-            try Floorplan.svg(for: room, scale: scale).write(to: svg, atomically: true,
-                                               encoding: .utf8)
-            let json = folder.appendingPathComponent("dimensions.json")
-            try Floorplan.jsonData(for: room, scale: scale).write(to: json)
-            let dxf = folder.appendingPathComponent("floorplan.dxf")
-            try CADExporter.dxf(for: room, scale: scale).write(to: dxf, atomically: true,
-                                               encoding: .utf8)
-
-            shareItems = [usdz, dxf, svg, json]
+            var urls: [URL] = []
+            for file in files {
+                let url = folder.appendingPathComponent(file.name)
+                try file.data.write(to: url)
+                urls.append(url)
+            }
+            shareItems = urls
             showSummary = false
-            // Let the summary sheet dismiss before presenting share.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
                 showShare = true
             }
         } catch {
             exportError = error.localizedDescription
+        }
+    }
+
+    private func generateFiles(room: CapturedRoom, formatID: String,
+                               scale: Float) throws -> [(name: String, data: Data)] {
+        func text(_ name: String, _ string: String) -> (String, Data) {
+            (name, Data(string.utf8))
+        }
+        func usdz() throws -> (String, Data) {
+            let tmp = FileManager.default.temporaryDirectory
+                .appendingPathComponent("Room-\(UUID().uuidString).usdz")
+            defer { try? FileManager.default.removeItem(at: tmp) }
+            try room.export(to: tmp, exportOptions: usdOption.roomPlanOption)
+            return ("Room.usdz", try Data(contentsOf: tmp))
+        }
+        switch formatID {
+        case "dwg":
+            return [("floorplan.dwg", try DWGConverter.dwgData(for: room, scale: scale))]
+        case "dxf":
+            return [text("floorplan.dxf", CADExporter.dxf(for: room, scale: scale))]
+        case "ifc", "revit":
+            return [text("model.ifc", IFCExporter.ifc(for: room, scale: scale))]
+        case "step":
+            return [text("model.step", StepFbxExporter.step(for: room, scale: scale))]
+        case "fbx":
+            return [text("model.fbx", StepFbxExporter.fbx(for: room, scale: scale))]
+        case "obj":
+            return [text("model.obj", Exporters.obj(for: room, scale: scale)),
+                    text("model.mtl", Exporters.mtl())]
+        case "stl":
+            return [text("model.stl", Exporters.stl(for: room, scale: scale))]
+        case "ply":
+            return [text("model.ply", Exporters.ply(for: room, scale: scale))]
+        case "dae", "sketchup", "enscape":
+            return [text("model.dae", Exporters.dae(for: room, scale: scale))]
+        case "glb":
+            return [("model.glb", Exporters.glb(for: room, scale: scale))]
+        case "usdz":
+            return [try usdz()]
+        case "pdf":
+            return [("floorplan.pdf", DocsExporter.pdfData(for: room, scale: scale))]
+        case "png":
+            guard let png = DocsExporter.pngData(for: room, scale: scale) else {
+                throw NSError(domain: "Export", code: 1,
+                              userInfo: [NSLocalizedDescriptionKey: "PNG render failed"])
+            }
+            return [("floorplan.png", png)]
+        case "svg":
+            return [text("floorplan.svg", Floorplan.svg(for: room, scale: scale))]
+        case "csv":
+            return [text("dimensions.csv", Exporters.csv(for: room, scale: scale))]
+        case "json":
+            return [("dimensions.json",
+                     try Floorplan.jsonData(for: room, scale: scale))]
+        case "all":
+            var all: [(name: String, data: Data)] = []
+            for id in ["dwg", "dxf", "ifc", "step", "fbx", "obj", "stl",
+                       "ply", "dae", "glb", "usdz", "pdf", "png", "svg",
+                       "csv", "json"] {
+                all += try generateFiles(room: room, formatID: id, scale: scale)
+            }
+            all.append(text("EXPORT-README.txt", Exporters.exportReadme))
+            return [("3D-Space-Scanner-Export.zip", ZipWriter.zip(files: all))]
+        default:
+            return []
         }
     }
 }

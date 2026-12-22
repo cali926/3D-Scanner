@@ -14,6 +14,40 @@
 		A10000000000000000000035 /* Floorplan.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000025 /* Floorplan.swift */; };
 		A10000000000000000000036 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000026 /* Assets.xcassets */; };
 		A10000000000000000000037 /* CADExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000027 /* CADExporter.swift */; };
+		A30000000000000000000000 /* Exporters.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000000 /* Exporters.swift */; };
+		A30000000000000000000001 /* IFCExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* IFCExporter.swift */; };
+		A30000000000000000000002 /* DocsExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* DocsExporter.swift */; };
+		A30000000000000000000003 /* StepFbxExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* StepFbxExporter.swift */; };
+		A30000000000000000000004 /* DWGConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* DWGConverter.swift */; };
+		A30000000000000000000005 /* ZipWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* ZipWriter.swift */; };
+		A31000000000000000000000 /* DWGBridge.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000000 /* DWGBridge.c */; };
+		A31000000000000000000001 /* bits.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000001 /* bits.c */; };
+		A31000000000000000000002 /* classes.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000002 /* classes.c */; };
+		A31000000000000000000003 /* codepages.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000003 /* codepages.c */; };
+		A31000000000000000000004 /* common.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000004 /* common.c */; };
+		A31000000000000000000005 /* decode.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000005 /* decode.c */; };
+		A31000000000000000000006 /* decode2.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000006 /* decode2.c */; };
+		A31000000000000000000007 /* decode_r11.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000007 /* decode_r11.c */; };
+		A31000000000000000000008 /* decode_r2007.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000008 /* decode_r2007.c */; };
+		A31000000000000000000009 /* dwg.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000009 /* dwg.c */; };
+		A31000000000000000000010 /* dwg_api.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000010 /* dwg_api.c */; };
+		A31000000000000000000011 /* dxfclasses.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000011 /* dxfclasses.c */; };
+		A31000000000000000000012 /* dynapi.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000012 /* dynapi.c */; };
+		A31000000000000000000013 /* encode.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000013 /* encode.c */; };
+		A31000000000000000000014 /* encode2.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000014 /* encode2.c */; };
+		A31000000000000000000015 /* free.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000015 /* free.c */; };
+		A31000000000000000000016 /* geom.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000016 /* geom.c */; };
+		A31000000000000000000017 /* hash.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000017 /* hash.c */; };
+		A31000000000000000000018 /* in_dxf.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000018 /* in_dxf.c */; };
+		A31000000000000000000019 /* in_json.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000019 /* in_json.c */; };
+		A31000000000000000000020 /* logging.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000020 /* logging.c */; };
+		A31000000000000000000021 /* objects.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000021 /* objects.c */; };
+		A31000000000000000000022 /* out_dxf.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000022 /* out_dxf.c */; };
+		A31000000000000000000023 /* out_dxfb.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000023 /* out_dxfb.c */; };
+		A31000000000000000000024 /* out_geojson.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000024 /* out_geojson.c */; };
+		A31000000000000000000025 /* out_json.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000025 /* out_json.c */; };
+		A31000000000000000000026 /* print.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000026 /* print.c */; };
+		A31000000000000000000027 /* reedsolomon.c in Sources */ = {isa = PBXBuildFile; fileRef = A21000000000000000000027 /* reedsolomon.c */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,6 +59,40 @@
 		A10000000000000000000025 /* Floorplan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Floorplan.swift; sourceTree = "<group>"; };
 		A10000000000000000000027 /* CADExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CADExporter.swift; sourceTree = "<group>"; };
 		A10000000000000000000026 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A20000000000000000000000 /* Exporters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exporters.swift; sourceTree = "<group>"; };
+		A20000000000000000000001 /* IFCExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IFCExporter.swift; sourceTree = "<group>"; };
+		A20000000000000000000002 /* DocsExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocsExporter.swift; sourceTree = "<group>"; };
+		A20000000000000000000003 /* StepFbxExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepFbxExporter.swift; sourceTree = "<group>"; };
+		A20000000000000000000004 /* DWGConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DWGConverter.swift; sourceTree = "<group>"; };
+		A20000000000000000000005 /* ZipWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZipWriter.swift; sourceTree = "<group>"; };
+		A21000000000000000000000 /* DWGBridge.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = DWGBridge.c; sourceTree = "<group>"; };
+		A21000000000000000000001 /* bits.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = bits.c; path = ../Vendor/LibreDWG/src/bits.c; sourceTree = "<group>"; };
+		A21000000000000000000002 /* classes.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = classes.c; path = ../Vendor/LibreDWG/src/classes.c; sourceTree = "<group>"; };
+		A21000000000000000000003 /* codepages.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = codepages.c; path = ../Vendor/LibreDWG/src/codepages.c; sourceTree = "<group>"; };
+		A21000000000000000000004 /* common.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = common.c; path = ../Vendor/LibreDWG/src/common.c; sourceTree = "<group>"; };
+		A21000000000000000000005 /* decode.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = decode.c; path = ../Vendor/LibreDWG/src/decode.c; sourceTree = "<group>"; };
+		A21000000000000000000006 /* decode2.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = decode2.c; path = ../Vendor/LibreDWG/src/decode2.c; sourceTree = "<group>"; };
+		A21000000000000000000007 /* decode_r11.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = decode_r11.c; path = ../Vendor/LibreDWG/src/decode_r11.c; sourceTree = "<group>"; };
+		A21000000000000000000008 /* decode_r2007.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = decode_r2007.c; path = ../Vendor/LibreDWG/src/decode_r2007.c; sourceTree = "<group>"; };
+		A21000000000000000000009 /* dwg.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = dwg.c; path = ../Vendor/LibreDWG/src/dwg.c; sourceTree = "<group>"; };
+		A21000000000000000000010 /* dwg_api.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = dwg_api.c; path = ../Vendor/LibreDWG/src/dwg_api.c; sourceTree = "<group>"; };
+		A21000000000000000000011 /* dxfclasses.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = dxfclasses.c; path = ../Vendor/LibreDWG/src/dxfclasses.c; sourceTree = "<group>"; };
+		A21000000000000000000012 /* dynapi.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = dynapi.c; path = ../Vendor/LibreDWG/src/dynapi.c; sourceTree = "<group>"; };
+		A21000000000000000000013 /* encode.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = encode.c; path = ../Vendor/LibreDWG/src/encode.c; sourceTree = "<group>"; };
+		A21000000000000000000014 /* encode2.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = encode2.c; path = ../Vendor/LibreDWG/src/encode2.c; sourceTree = "<group>"; };
+		A21000000000000000000015 /* free.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = free.c; path = ../Vendor/LibreDWG/src/free.c; sourceTree = "<group>"; };
+		A21000000000000000000016 /* geom.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = geom.c; path = ../Vendor/LibreDWG/src/geom.c; sourceTree = "<group>"; };
+		A21000000000000000000017 /* hash.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = hash.c; path = ../Vendor/LibreDWG/src/hash.c; sourceTree = "<group>"; };
+		A21000000000000000000018 /* in_dxf.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = in_dxf.c; path = ../Vendor/LibreDWG/src/in_dxf.c; sourceTree = "<group>"; };
+		A21000000000000000000019 /* in_json.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = in_json.c; path = ../Vendor/LibreDWG/src/in_json.c; sourceTree = "<group>"; };
+		A21000000000000000000020 /* logging.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = logging.c; path = ../Vendor/LibreDWG/src/logging.c; sourceTree = "<group>"; };
+		A21000000000000000000021 /* objects.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = objects.c; path = ../Vendor/LibreDWG/src/objects.c; sourceTree = "<group>"; };
+		A21000000000000000000022 /* out_dxf.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = out_dxf.c; path = ../Vendor/LibreDWG/src/out_dxf.c; sourceTree = "<group>"; };
+		A21000000000000000000023 /* out_dxfb.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = out_dxfb.c; path = ../Vendor/LibreDWG/src/out_dxfb.c; sourceTree = "<group>"; };
+		A21000000000000000000024 /* out_geojson.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = out_geojson.c; path = ../Vendor/LibreDWG/src/out_geojson.c; sourceTree = "<group>"; };
+		A21000000000000000000025 /* out_json.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = out_json.c; path = ../Vendor/LibreDWG/src/out_json.c; sourceTree = "<group>"; };
+		A21000000000000000000026 /* print.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = print.c; path = ../Vendor/LibreDWG/src/print.c; sourceTree = "<group>"; };
+		A21000000000000000000027 /* reedsolomon.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = reedsolomon.c; path = ../Vendor/LibreDWG/src/reedsolomon.c; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -63,6 +131,40 @@
 				A10000000000000000000024 /* RoomCaptureRepresentable.swift */,
 				A10000000000000000000025 /* Floorplan.swift */,
 				A10000000000000000000027 /* CADExporter.swift */,
+				A20000000000000000000000 /* Exporters.swift */,
+				A20000000000000000000001 /* IFCExporter.swift */,
+				A20000000000000000000002 /* DocsExporter.swift */,
+				A20000000000000000000003 /* StepFbxExporter.swift */,
+				A20000000000000000000004 /* DWGConverter.swift */,
+				A20000000000000000000005 /* ZipWriter.swift */,
+				A21000000000000000000000 /* DWGBridge.c */,
+				A21000000000000000000001 /* bits.c */,
+				A21000000000000000000002 /* classes.c */,
+				A21000000000000000000003 /* codepages.c */,
+				A21000000000000000000004 /* common.c */,
+				A21000000000000000000005 /* decode.c */,
+				A21000000000000000000006 /* decode2.c */,
+				A21000000000000000000007 /* decode_r11.c */,
+				A21000000000000000000008 /* decode_r2007.c */,
+				A21000000000000000000009 /* dwg.c */,
+				A21000000000000000000010 /* dwg_api.c */,
+				A21000000000000000000011 /* dxfclasses.c */,
+				A21000000000000000000012 /* dynapi.c */,
+				A21000000000000000000013 /* encode.c */,
+				A21000000000000000000014 /* encode2.c */,
+				A21000000000000000000015 /* free.c */,
+				A21000000000000000000016 /* geom.c */,
+				A21000000000000000000017 /* hash.c */,
+				A21000000000000000000018 /* in_dxf.c */,
+				A21000000000000000000019 /* in_json.c */,
+				A21000000000000000000020 /* logging.c */,
+				A21000000000000000000021 /* objects.c */,
+				A21000000000000000000022 /* out_dxf.c */,
+				A21000000000000000000023 /* out_dxfb.c */,
+				A21000000000000000000024 /* out_geojson.c */,
+				A21000000000000000000025 /* out_json.c */,
+				A21000000000000000000026 /* print.c */,
+				A21000000000000000000027 /* reedsolomon.c */,
 				A10000000000000000000026 /* Assets.xcassets */,
 			);
 			path = LidarRoomScan;
@@ -143,6 +245,40 @@
 				A10000000000000000000034 /* RoomCaptureRepresentable.swift in Sources */,
 				A10000000000000000000035 /* Floorplan.swift in Sources */,
 				A10000000000000000000037 /* CADExporter.swift in Sources */,
+				A30000000000000000000000 /* Exporters.swift in Sources */,
+				A30000000000000000000001 /* IFCExporter.swift in Sources */,
+				A30000000000000000000002 /* DocsExporter.swift in Sources */,
+				A30000000000000000000003 /* StepFbxExporter.swift in Sources */,
+				A30000000000000000000004 /* DWGConverter.swift in Sources */,
+				A30000000000000000000005 /* ZipWriter.swift in Sources */,
+				A31000000000000000000000 /* DWGBridge.c in Sources */,
+				A31000000000000000000001 /* bits.c in Sources */,
+				A31000000000000000000002 /* classes.c in Sources */,
+				A31000000000000000000003 /* codepages.c in Sources */,
+				A31000000000000000000004 /* common.c in Sources */,
+				A31000000000000000000005 /* decode.c in Sources */,
+				A31000000000000000000006 /* decode2.c in Sources */,
+				A31000000000000000000007 /* decode_r11.c in Sources */,
+				A31000000000000000000008 /* decode_r2007.c in Sources */,
+				A31000000000000000000009 /* dwg.c in Sources */,
+				A31000000000000000000010 /* dwg_api.c in Sources */,
+				A31000000000000000000011 /* dxfclasses.c in Sources */,
+				A31000000000000000000012 /* dynapi.c in Sources */,
+				A31000000000000000000013 /* encode.c in Sources */,
+				A31000000000000000000014 /* encode2.c in Sources */,
+				A31000000000000000000015 /* free.c in Sources */,
+				A31000000000000000000016 /* geom.c in Sources */,
+				A31000000000000000000017 /* hash.c in Sources */,
+				A31000000000000000000018 /* in_dxf.c in Sources */,
+				A31000000000000000000019 /* in_json.c in Sources */,
+				A31000000000000000000020 /* logging.c in Sources */,
+				A31000000000000000000021 /* objects.c in Sources */,
+				A31000000000000000000022 /* out_dxf.c in Sources */,
+				A31000000000000000000023 /* out_dxfb.c in Sources */,
+				A31000000000000000000024 /* out_geojson.c in Sources */,
+				A31000000000000000000025 /* out_json.c in Sources */,
+				A31000000000000000000026 /* print.c in Sources */,
+				A31000000000000000000027 /* reedsolomon.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -229,6 +365,18 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.martinpham.lidarroomscan;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Vendor/LibreDWG/include",
+					"$(SRCROOT)/Vendor/LibreDWG/src",
+					"$(SRCROOT)/Vendor/LibreDWG",
+				);
+				GCC_OPTIMIZATION_LEVEL = 1;
+				OTHER_CFLAGS = "-w";
+				OTHER_LDFLAGS = (
+					"-liconv",
+					"-lm",
+				);
+				SWIFT_OBJC_BRIDGING_HEADER = "LidarRoomScan/DWGBridge.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -257,6 +405,18 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.martinpham.lidarroomscan;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Vendor/LibreDWG/include",
+					"$(SRCROOT)/Vendor/LibreDWG/src",
+					"$(SRCROOT)/Vendor/LibreDWG",
+				);
+				GCC_OPTIMIZATION_LEVEL = 1;
+				OTHER_CFLAGS = "-w";
+				OTHER_LDFLAGS = (
+					"-liconv",
+					"-lm",
+				);
+				SWIFT_OBJC_BRIDGING_HEADER = "LidarRoomScan/DWGBridge.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

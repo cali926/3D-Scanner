@@ -1,17 +1,39 @@
 # LiDAR Room Scan (iPhone, SwiftUI + RoomPlan/ARKit)
 
-Scan a room with the iPhone LiDAR, get:
-1. **Room.usdz** — 3D model (parametric editable boxes, or mesh)
-2. **floorplan.dxf** — CAD floorplan, inches, layered
-   (WALL / DOOR / WINDOW / OPENING / DIMENSION / TEXT), wall lengths
-   labeled ft-in, overall dimension lines. Convert to DWG on the Mac
-   with `dxf-to-dwg.sh` (see below).
-3. **floorplan.svg** — dimensioned 2D plan
-4. **dimensions.json** — overall size, ceiling, area estimate, every
-   wall/door/window/opening/object with width/height/depth + confidence
+Scan a room with the iPhone LiDAR, tap **Export**, pick a format,
+share sheet opens. Generated in-app, no Mac step:
 
-Exports go to the app's Documents/Scans/<timestamp>/ and open the
-iOS share sheet (AirDrop / Files / Mail).
+| Picker entry | File | Notes |
+|---|---|---|
+| DWG | floorplan.dwg | R2000, in-app via vendored LibreDWG (GPL-3.0) |
+| DXF | floorplan.dxf | 2D plan, inches, layered, ft-in labels |
+| IFC | model.ifc | IFC4 BIM solids, meters |
+| STEP | model.step | AP214 manifold solids, inches |
+| FBX | model.fbx | FBX 7.4 ASCII, inches |
+| OBJ | model.obj/.mtl | inches |
+| STL / PLY | model.stl/.ply | mesh, inches |
+| DAE | model.dae | COLLADA, meters, Z-up |
+| GLB | model.glb | binary glTF, meters |
+| USDZ | Room.usdz | parametric boxes or mesh |
+| PDF/PNG/SVG | floorplan.* | dimensioned plan, ft-in, scale bar |
+| CSV/JSON | dimensions.* | ft-in + inches + meters + axes |
+| Revit (via IFC) | model.ifc | Link IFC in Revit, Save As .rvt |
+| SketchUp (via DAE) | model.dae | Import in SketchUp |
+| Enscape (via host) | model.dae | Import into SketchUp/Revit, run Enscape there |
+| Export All | ZIP | every format + EXPORT-README.txt |
+
+Native-format honesty:
+1. **.rvt**: cannot be written free/on iOS — Autodesk-proprietary,
+   only Revit (Windows) writes it. IFC link is the route.
+2. **.skp**: Trimble-proprietary, official SDK desktop-only. DAE
+   import in-app route; optional Mac `json-to-skp.py` writes a real
+   .skp via free OpenSKP (reverse-engineered, verify in SketchUp).
+3. **Enscape**: no standalone model file exists — plugin inside
+   Revit/SketchUp/Rhino/ArchiCAD/Vectorworks. Host import first.
+4. **DWG**: real in-app conversion, LibreDWG vendored in
+   `Vendor/LibreDWG/` (GPL-3.0, COPYING included, personal sideload).
+
+Exports also saved to Documents/Scans/<timestamp>/.
 
 ## Accuracy — read this (1/16" target)
 
@@ -35,20 +57,9 @@ iOS share sheet (AirDrop / Files / Mail).
 
 ## DWG conversion
 
-iOS has no DWG writer, so the app exports DXF (opens directly in
-AutoCAD, Bluebeam, LibreCAD, QCAD, FreeCAD). For a true .dwg:
-
-```
-./dxf-to-dwg.sh path/to/floorplan.dxf
-```
-
-Checked 2026-12-22: **no converter is installed on the iMac yet**
-(no ODA File Converter, LibreDWG, QCAD, LibreCAD, FreeCAD, AutoCAD).
-Install one free option when the machine is idle (not during a render):
-1. ODA File Converter (recommended): https://www.opendesign.com/guestfiles/oda_file_converter
-2. LibreDWG: `brew install libredwg` (Intel Mac may compile — slow)
-
-The script auto-detects either and writes floorplan.dwg beside the DXF.
+Built in: Export -> DWG. Vendored LibreDWG 0.14 (GPL-3.0) converts
+the generated DXF to R2000 DWG on-device. `dxf-to-dwg.sh` remains
+as a Mac fallback (ODA File Converter / LibreDWG).
 
 ## Xcode status on the iMac (checked 2026-12-22)
 
@@ -109,4 +120,12 @@ The script auto-detects either and writes floorplan.dwg beside the DXF.
 - `LidarRoomScan/RoomCaptureRepresentable.swift` — SwiftUI bridge
 - `LidarRoomScan/Floorplan.swift` — dimensions, JSON, SVG
 - `LidarRoomScan/CADExporter.swift` — DXF writer
+- `LidarRoomScan/Exporters.swift` — OBJ/STL/PLY/DAE/GLB/CSV + routes
+- `LidarRoomScan/IFCExporter.swift` — IFC4 STEP writer
+- `LidarRoomScan/StepFbxExporter.swift` — STEP AP214 + FBX 7.4
+- `LidarRoomScan/DocsExporter.swift` — PDF/PNG floorplan
+- `LidarRoomScan/DWGConverter.swift` + `DWGBridge.c/.h` — LibreDWG bridge
+- `LidarRoomScan/ZipWriter.swift` — Export All zip
+- `Vendor/LibreDWG/` — vendored LibreDWG 0.14 (GPL-3.0)
+- `json-to-skp.py` — optional Mac .skp writer (OpenSKP)
 - `dxf-to-dwg.sh` — Mac DXF→DWG conversion

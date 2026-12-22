@@ -11,6 +11,11 @@ struct ElementSummary: Codable, Identifiable {
     let heightM: Float
     let depthM: Float
     let center: [Float]       // x, y, z in meters, scan space
+    /// Orientation axes (unit vectors, scan space) for Mac converters
+    /// (json-to-skp.py). Optional so old JSON still decodes.
+    var axisX: [Float]? = nil
+    var axisY: [Float]? = nil
+    var axisZ: [Float]? = nil
     let confidence: String
 
     var widthFtIn: String { Floorplan.feetInches(widthM) }
@@ -91,6 +96,9 @@ enum Floorplan {
                        center: [surface.transform.columns.3.x * scale,
                                 surface.transform.columns.3.y * scale,
                                 surface.transform.columns.3.z * scale],
+                       axisX: [surface.transform.columns.0.x, surface.transform.columns.0.y, surface.transform.columns.0.z],
+                       axisY: [surface.transform.columns.1.x, surface.transform.columns.1.y, surface.transform.columns.1.z],
+                       axisZ: [surface.transform.columns.2.x, surface.transform.columns.2.y, surface.transform.columns.2.z],
                        confidence: "\(surface.confidence)")
     }
 
@@ -127,6 +135,9 @@ enum Floorplan {
                                center: [$0.transform.columns.3.x * scale,
                                         $0.transform.columns.3.y * scale,
                                         $0.transform.columns.3.z * scale],
+                               axisX: [$0.transform.columns.0.x, $0.transform.columns.0.y, $0.transform.columns.0.z],
+                               axisY: [$0.transform.columns.1.x, $0.transform.columns.1.y, $0.transform.columns.1.z],
+                               axisZ: [$0.transform.columns.2.x, $0.transform.columns.2.y, $0.transform.columns.2.z],
                                confidence: "\($0.confidence)")
             })
     }
