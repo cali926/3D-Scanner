@@ -14,6 +14,9 @@ final class ScanManager: NSObject, ObservableObject, RoomCaptureViewDelegate {
         case failed(String)
     }
 
+    override init() { super.init() }
+    required init?(coder: NSCoder) { super.init() }
+
     @Published var state: State = .idle
     @Published var room: CapturedRoom?
 
